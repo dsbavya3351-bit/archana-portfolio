@@ -1,0 +1,94 @@
+/* Home page styles */
+
+/* ===== Hero: the living room =====
+ Under 1100px the text sits above the room, so they can never overlap.
+ From 1100px the room fills the hero at exactly its 16:9 drawing ratio, so the
+ furnished part of the room always starts at 47.5% of the width and the text
+ column is kept to the empty wall on the left of that line. */
+.hero{position:relative;background:var(--wine);color:#fff;overflow:hidden}
+.say{display:grid;gap:20px;justify-items:start;padding:clamp(44px,8vw,72px) var(--pad) 40px}
+.say .eyebrow{color:var(--gold)}
+.say h1{font-size:clamp(38px,6.4vw,58px);max-width:11em}
+.say p{max-width:30em;color:#fbe6de}
+.cta{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:6px}
+.cta .link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;text-underline-offset:7px;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.cta .link:hover .arrow{transform:translateX(3px)}
+.scene{position:relative;height:clamp(300px,60vw,560px)}
+.scene>svg,.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+#draft{clip-path:inset(0 0 0 var(--cut,74%));background:var(--paper)}
+#draft *{fill:var(--paper);stroke:var(--wine);stroke-width:2.4}#draft .sh{display:none}#draft .ln{fill:none}#draft>rect[width="1600"]{stroke:none}
+.edge{position:absolute;top:0;bottom:0;left:var(--cut,74%);width:3px;margin-left:-1.5px;background:var(--gold);pointer-events:none}
+.edge::after{content:"";position:absolute;top:42%;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M14 11l-6 6 6 6M20 11l6 6-6 6' fill='none' stroke='%2334101b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 4px 14px #34101b55}
+.slide{position:absolute;right:max(16px,5vw);bottom:16px;width:min(420px,calc(100% - 32px));background:var(--deep);border-radius:99px;padding:2px 22px;display:flex;align-items:center;gap:14px;font-size:15px;box-shadow:0 10px 30px -12px #000a}
+.slide input{flex:1;height:44px;margin:0;accent-color:var(--gold);cursor:ew-resize}
+@media(min-width:1100px){
+ .hero{height:min(56.25vw,900px)}
+ .scene{position:absolute;inset:0;height:auto}
+ .say{position:relative;z-index:1;width:min(600px,calc(47.5vw - var(--pad) - 40px));margin-left:var(--pad);padding:clamp(40px,4.6vw,84px) 0 0}
+ .say h1{font-size:clamp(42px,4.2vw,62px)}
+ .slide{right:var(--pad);bottom:24px}
+}
+
+/* ===== Tools strip ===== */
+.tools{border-bottom:1px solid var(--line);padding:clamp(28px,3.4vw,40px) var(--pad)}
+.tools-in{display:flex;flex-wrap:wrap;align-items:center;gap:20px clamp(32px,5vw,72px)}
+.tools ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:20px clamp(28px,4vw,56px)}
+.tools li{display:flex;align-items:center;gap:14px}
+.tools b{display:block;font:500 24px/1.1 var(--serif)}
+.tools small{display:block;font-size:15px;color:var(--wine)}
+.sw{width:44px;height:44px;border-radius:10px;flex:none;box-shadow:inset 0 0 0 1px #34101b22}
+@media(max-width:560px){.tools ul{flex-direction:column;gap:14px}}
+
+/* ===== Projects: the gallery wall ===== */
+#projects{background:var(--pink);padding-bottom:160px}
+#projects::after{content:"";position:absolute;inset:auto 0 0;height:84px;border-top:16px solid var(--paper);background:repeating-linear-gradient(100deg,#b57348 0 178px,#9c5f38 178px 181px)}
+.lead{max-width:700px;display:grid;gap:16px;margin-bottom:clamp(44px,6vw,76px)}
+.lead p{font-size:19px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,6vw,88px) clamp(32px,5vw,72px);align-items:start}
+.card{position:relative}
+.card:nth-child(2){margin-top:clamp(0px,6vw,88px)}
+.card-body{display:grid;gap:12px;justify-items:start;margin-top:4px}
+.kicker{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+.card h3 a{text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.card h3 a:focus-visible{outline:0}
+.card:has(h3 a:focus-visible){outline:3px solid var(--blue);outline-offset:10px}
+.tags{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:14px;font-weight:500;padding:4px 12px;border-radius:99px;border:1px solid #5a1c2b55}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;color:var(--wine);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.card:hover .frame{transform:translate(-4px,-4px);box-shadow:20px 22px 0 #d9a08e}
+.card:hover .more .arrow{transform:translateX(4px)}
+@media(max-width:899px){.cards{grid-template-columns:minmax(0,1fr)}.card:nth-child(2){margin-top:0}}
+
+/* ===== Skills: the material board ===== */
+#skills{background:var(--wine);color:#fff}
+#skills .eyebrow{color:var(--gold)}
+#skills h2{margin-top:16px}
+.mat{list-style:none;padding:0;margin:clamp(32px,4vw,52px) 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mat li{height:clamp(210px,25vw,310px);display:flex;align-items:end;padding:12px}.mat li:nth-child(odd){margin-top:26px}
+.mat b{background:var(--paper);color:var(--deep);padding:10px 14px;width:100%;font:500 clamp(20px,2.2vw,27px)/1.15 var(--serif)}
+.mat small{display:block;font:400 15px var(--sans);margin-top:4px}
+.grid{background:linear-gradient(#ffffff55 2px,transparent 2px) 0 0/26px 26px,linear-gradient(90deg,#ffffff55 2px,transparent 2px) 0 0/26px 26px,var(--blue)}
+.timber{background:repeating-linear-gradient(90deg,transparent 0 58px,#7d472a 58px 61px),repeating-linear-gradient(92deg,#b57348 0 7px,#bf7e53 7px 13px,#ab6a40 13px 17px)}
+.terrazzo{background:radial-gradient(ellipse 13px 9px at 22px 20px,#a33a35 96%,transparent),radial-gradient(ellipse 8px 13px at 66px 52px,#2f4a3c 96%,transparent),radial-gradient(ellipse 11px 8px at 30px 72px,#f0b23a 96%,transparent),radial-gradient(ellipse 6px 7px at 76px 14px,#34101b 96%,transparent),#f3dfd3;background-size:92px 92px}
+.weave{background:conic-gradient(#f0b23a 25%,#d9981f 0 50%,#f0b23a 0 75%,#f7c65f 0) 0 0/18px 18px}
+.sw.grid{background-size:11px 11px,11px 11px,auto}.sw.terrazzo{background-size:46px 46px}.sw.timber{background:repeating-linear-gradient(92deg,#b57348 0 5px,#bf7e53 5px 9px,#ab6a40 9px 12px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,72px)}.two p{margin-top:10px;color:#fbe6de}
+@media(max-width:760px){.mat{grid-template-columns:repeat(2,minmax(0,1fr))}.mat li:nth-child(odd){margin-top:0}.two{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== About: the drawing sheet ===== */
+#about{background:linear-gradient(#5a1c2b17 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#5a1c2b17 1px,transparent 1px) 0 0/28px 28px,var(--paper)}
+.sheet{border:2px solid var(--wine);outline:1px solid var(--wine);outline-offset:6px;background:var(--paper);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.sheet>div{padding:clamp(24px,4vw,56px);display:grid;gap:18px;align-content:start}
+.sheet>div p{font-size:20px;max-width:32em}
+.path{list-style:none;margin:0;padding:0;border-left:2px solid var(--wine);display:grid}.path li{padding:22px 24px}.path li+li{border-top:2px solid var(--wine)}.path h3{font-size:24px;margin:4px 0}.path span{color:var(--wine);font-weight:500}
+@media(max-width:760px){.sheet{grid-template-columns:minmax(0,1fr)}.path{border-left:0;border-top:2px solid var(--wine)}}
+
+/* ===== Process: five steps ===== */
+#process{background:var(--paper)}
+.flow{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--wine)}
+.flow li{counter-increment:s;padding:22px 20px 0 0;display:grid;gap:10px;align-content:start}
+.flow li+li{padding-left:20px;border-left:1px solid var(--line)}
+.flow li::before{content:"0" counter(s);font:600 14px var(--sans);letter-spacing:.16em;color:var(--wine)}
+.flow h3{font-size:24px}.flow p{font-size:17px}
+@media(max-width:899px){.flow{grid-template-columns:minmax(0,1fr)}.flow li,.flow li+li{padding:18px 0;border-left:0}.flow li+li{border-top:1px solid #c98f7c}}
